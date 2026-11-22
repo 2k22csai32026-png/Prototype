@@ -6803,3 +6803,246 @@ body {
     padding: 18vw 0 24px;
   }
 }
+/* =================================
+   INTRO v5 — SMOOTH (transform + opacity only)
+================================= */
+
+.ix {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #111215 0%, #060708 60%, #000 100%);
+  animation: ixExit 0.5s ease 2.7s forwards;
+}
+
+@keyframes ixExit {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@keyframes ixFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ixRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ixSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- stars ---------- */
+
+.ix-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff 70%, transparent),
+    radial-gradient(1px 1px at 33% 71%, #fff 70%, transparent),
+    radial-gradient(1.5px 1.5px at 58% 14%, #fff 70%, transparent),
+    radial-gradient(1px 1px at 74% 63%, #fff 70%, transparent),
+    radial-gradient(1.5px 1.5px at 90% 30%, #fff 70%, transparent),
+    radial-gradient(1px 1px at 22% 90%, #fff 70%, transparent),
+    radial-gradient(1.5px 1.5px at 82% 88%, #fff 70%, transparent),
+    radial-gradient(1px 1px at 46% 46%, #fff 70%, transparent),
+    radial-gradient(1px 1px at 6% 52%, #fff 70%, transparent);
+  opacity: 0;
+  animation: ixStars 1.2s ease 0.1s forwards;
+}
+
+@keyframes ixStars {
+  to { opacity: 0.5; }
+}
+
+/* ---------- stage: planet + orbits + P ---------- */
+
+.ix-stage {
+  position: relative;
+  flex-shrink: 0;
+  width: 320px;
+  height: 320px;
+  display: grid;
+  place-items: center;
+}
+
+.ix-planet {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #2b3037 0%, #12141a 45%, #040506 80%);
+  box-shadow:
+    inset -30px -20px 50px #000,
+    inset 8px 6px 22px rgba(255, 255, 255, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 60px rgba(255, 255, 255, 0.06);
+  opacity: 0;
+  animation: ixPlanet 1s ease-out 0.1s forwards;
+}
+
+@keyframes ixPlanet {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* each orbit is a flattened circle; the dot travels around it */
+
+.ix-orbit {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  transform: rotate(var(--r)) scaleY(0.32);
+  opacity: 0;
+  animation: ixFade 0.8s ease var(--d) forwards;
+}
+
+.ix-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--c), 0.4);
+}
+
+.ix-orbit i {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: ixSpin var(--t) linear infinite;
+}
+
+.ix-orbit i::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: rgb(var(--c));
+  box-shadow: 0 0 10px rgba(var(--c), 0.9);
+}
+
+.ix-o1 { --s: 340px; --r: -28deg; --c: 220, 225, 235; --d: 0.4s; --t: 7s; }
+.ix-o2 { --s: 390px; --r: 42deg;  --c: 255, 255, 255; --d: 0.55s; --t: 9s; }
+.ix-o3 { --s: 290px; --r: 75deg;  --c: 74, 222, 128;  --d: 0.7s; --t: 11s; }
+
+.ix-o2 i { animation-direction: reverse; }
+
+/* ---------- the P ---------- */
+
+.ix-p {
+  position: relative;
+  z-index: 2;
+  font-size: 100px;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 24px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  animation: ixPIn 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s forwards;
+}
+
+@keyframes ixPIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- wordmark + caption ---------- */
+
+.ix-word {
+  margin-top: 6px;
+  padding-left: 9px; /* balances trailing letter-spacing */
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 9px;
+  opacity: 0;
+  animation: ixRise 0.8s ease 1.3s forwards;
+}
+
+.ix-caption {
+  margin-top: 14px;
+  padding-left: 4px;
+  color: #858585;
+  font-size: 9px;
+  letter-spacing: 4px;
+  opacity: 0;
+  animation: ixRise 0.8s ease 1.7s forwards;
+}
+
+/* ---------- progress line ---------- */
+
+.ix-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ix-bar span {
+  display: block;
+  height: 100%;
+  background: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: ixBar 2.6s cubic-bezier(0.4, 0.1, 0.2, 1) 0.1s forwards;
+}
+
+@keyframes ixBar {
+  to { transform: scaleX(1); }
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 480px) {
+  .ix-stage { scale: 0.75; margin: -36px 0; }
+  .ix-word  { font-size: 17px; letter-spacing: 7px; padding-left: 7px; }
+}
+/* =================================
+   STICKY NAVBAR — DESKTOP FINAL FIX
+   (keep this as the LAST block)
+================================= */
+
+@media (min-width: 769px) {
+
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  /* leave room for the fixed navbar and keep it above later sections */
+  .hero-screen {
+    padding: 80px 1% 0;
+    z-index: 50;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: 80px;
+    padding: 0 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+    transition: background 0.3s ease;
+  }
+
+  /* dark blurred bar once the user scrolls (.is-scrolled is already set in your Navbar) */
+  .navbar.is-scrolled {
+    background: rgba(8, 8, 8, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}

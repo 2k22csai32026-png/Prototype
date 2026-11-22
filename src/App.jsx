@@ -718,7 +718,7 @@ function Home() {
       try {
         sessionStorage.setItem('prototypeIntroShown', 'true')
       } catch {}
-    }, 3900)
+    }, 3400)
   }
 
   const replayIntro = () => {
@@ -825,41 +825,29 @@ const handleSubmit = async (e) => {
     <main className="prototype-app">
       {/* INTRO SCREEN with active skip button */}
       {showIntro && (
-        <div className="intro-screen" key={introRun}>
-          <div className="space-particles">
-            {Array.from({ length: 18 }, (_, i) => (
-              <span
-                key={i}
-                className={`particle particle-${i + 1}`}
-              />
-            ))}
-          </div>
+  <div className="ix" key={introRun}>
+    <div className="ix-stars" />
 
-          <div className="planet-system">
-            <div className="planet" />
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-          </div>
+    <div className="ix-stage">
+      <div className="ix-planet" />
 
-          <div className="hologram">
-            <div className="intro-monogram">P</div>
-            <div className="scan-line" />
-          </div>
+      <div className="ix-orbit ix-o1"><i /></div>
+      <div className="ix-orbit ix-o2"><i /></div>
+      <div className="ix-orbit ix-o3"><i /></div>
 
-          <div className="intro-wordmark">
-            PROTOTYPE
-          </div>
+      <div className="ix-p">P</div>
+    </div>
 
-          <div className="intro-caption">
-            FROM IDEA TO INTERFACE
-          </div>
+    <div className="ix-word">PROTOTYPE</div>
+    <div className="ix-caption">FROM IDEA TO INTERFACE</div>
 
-          <button className="intro-skip-btn" onClick={handleSkipIntro}>
-            SKIP INTRO ↗
-          </button>
-        </div>
-      )}
+    <div className="ix-bar"><span /></div>
+
+    <button className="intro-skip-btn" onClick={handleSkipIntro}>
+      SKIP INTRO ↗
+    </button>
+  </div>
+)}
 
       {/* HERO SECTION */}
       <section className="hero-screen" id="home">
