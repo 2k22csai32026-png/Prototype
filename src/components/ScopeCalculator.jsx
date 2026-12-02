@@ -1,40 +1,63 @@
-// src/components/ScopeCalculator.jsx
 import React, { useState } from 'react';
 import { sound } from '../utils/soundEngine';
 
-const BUSINESS_TYPES = [
-  { id: 'hospitality', label: 'Restaurant / Hotel', tier: 'ORBIT', days: '5–8 Days', recommendedPlan: 'ORBIT' },
-  { id: 'education', label: 'Coaching / Academy', tier: 'LIFTOFF', days: '3–5 Days', recommendedPlan: 'LIFTOFF' },
-  { id: 'agency', label: 'Agency / Studio', tier: 'ORBIT', days: '5–8 Days', recommendedPlan: 'ORBIT' },
-  { id: 'startup', label: 'SaaS / AI Venture', tier: 'DEEP SPACE', days: '8–12 Days', recommendedPlan: 'DEEP SPACE' }
+const SYSTEMS = [
+  {
+    id: 'foundation',
+    tier: 'FOUNDATION',
+    label: 'B2B Website / Export Catalog',
+    timeline: '3–5 Business Days',
+    deliverable: 'React + Vite platform, mobile catalog, WhatsApp/Web3Forms routing, technical SEO',
+  },
+  {
+    id: 'systems',
+    tier: 'SYSTEMS',
+    label: 'Custom Portal / Backend API',
+    timeline: '6–10 Business Days',
+    deliverable: 'Multi-page React app + Python FastAPI backend + MongoDB Atlas / SQLite database',
+  },
+  {
+    id: 'automation',
+    tier: 'AUTOMATION',
+    label: 'AI Chatbot / Workflow Automation',
+    timeline: '8–14 Business Days',
+    deliverable: 'Full-stack portal + structured AI lead assistant or automated scoring pipeline',
+  },
 ];
 
-const GOALS = [
-  { id: 'brand', label: 'High-Impact Brand Presence', weight: 0 },
-  { id: 'bookings', label: 'Instant Reservations / Leads', weight: 1 },
-  { id: 'automation', label: '24/7 AI Chat & Automation', weight: 2 }
+const EXTRAS = [
+  { id: 'whatsapp', label: 'WhatsApp Lead Capture' },
+  { id: 'seo', label: 'Technical SEO (sitemap.xml + llms.txt)' },
+  { id: 'auth', label: 'Role-Based Admin / Staff Login' },
+  { id: 'amc', label: 'Annual Maintenance Contract (AMC)' },
 ];
 
 export default function ScopeCalculator({ onApplyConfig }) {
-  const [selectedType, setSelectedType] = useState(BUSINESS_TYPES[0]);
-  const [selectedGoal, setSelectedGoal] = useState(GOALS[1]);
+  const [systemId, setSystemId] = useState('foundation');
+  const [extras, setExtras] = useState(['whatsapp', 'seo']);
+  const [applied, setApplied] = useState(false);
 
-  // Determine computed tier based on business type & complexity goal
-  const computedTier = selectedGoal.weight === 2 
-    ? 'DEEP SPACE' 
-    : (selectedGoal.weight === 1 && selectedType.tier === 'LIFTOFF') 
-      ? 'ORBIT' 
-      : selectedType.tier;
+  const selectedSystem = SYSTEMS.find((s) => s.id === systemId) || SYSTEMS[0];
 
-  const estimatedDays = computedTier === 'LIFTOFF' ? '3–5' : computedTier === 'ORBIT' ? '5–8' : '8–12';
+  const toggleExtra = (id) => {
+    sound?.playTick?.();
+    setApplied(false);
+    setExtras((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const handleApply = () => {
-    sound.playBeep(900, 0.12, 'sine');
-    onApplyConfig({
-      service: `${selectedType.label} Website`,
-      plan: computedTier,
-      note: `Goal: ${selectedGoal.label} for a ${selectedType.label}. Estimated completion: ${estimatedDays} business days.`
-    });
+    sound?.playTick?.();
+    const chosenExtras = EXTRAS.filter((e) => extras.includes(e.id)).map(
+      (e) => e.label
+    );
+    const note = `${selectedSystem.tier} (${selectedSystem.label}) | Est. ${selectedSystem.timeline}${
+      chosenExtras.length ? ` | Add-ons: ${chosenExtras.join(', ')}` : ''
+    } | Client-Owned Infrastructure`;
+
+    onApplyConfig?.({ note });
+    setApplied(true);
 
     const contactEl = document.getElementById('contact');
     if (contactEl) {
@@ -43,81 +66,74 @@ export default function ScopeCalculator({ onApplyConfig }) {
   };
 
   return (
-    <div className="scope-calculator-card" data-reveal>
-      <div className="calc-header">
-        <div className="calc-tag">
-          <span>◇</span> INTERACTIVE SCOPE ESTIMATOR
-        </div>
-        <p className="calc-sub">Select your parameters to instantly estimate package, architecture & delivery window.</p>
+    <div className="scope-calc-card" data-reveal>
+      <div className="scope-calc-head">
+        <p className="section-label">SYSTEM SCOPING TOOL</p>
+        <h2>
+          ESTIMATE YOUR
+          <br />
+          <span>BUILD SCOPE.</span>
+        </h2>
+        <p className="scope-calc-intro">
+          Pick the architecture tier and operational modules you need, then attach the configuration directly to your technical audit brief below.
+        </p>
       </div>
 
-      <div className="calc-body">
-        {/* Step 1: Business Type */}
-        <div className="calc-group">
-          <label className="calc-label"><b>01</b> SELECT INDUSTRY</label>
-          <div className="calc-options">
-            {BUSINESS_TYPES.map((b) => (
-              <button
-                type="button"
-                key={b.id}
-                className={`calc-chip ${selectedType.id === b.id ? 'is-active' : ''}`}
-                onMouseEnter={() => sound.playTick()}
-                onClick={() => {
-                  sound.playTick();
-                  setSelectedType(b);
-                }}
-              >
-                {b.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Step 2: Primary Objective */}
-        <div className="calc-group">
-          <label className="calc-label"><b>02</b> CORE FUNCTIONALITY GOAL</label>
-          <div className="calc-options">
-            {GOALS.map((g) => (
-              <button
-                type="button"
-                key={g.id}
-                className={`calc-chip ${selectedGoal.id === g.id ? 'is-active' : ''}`}
-                onMouseEnter={() => sound.playTick()}
-                onClick={() => {
-                  sound.playTick();
-                  setSelectedGoal(g);
-                }}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Recommendation Output Frame */}
-        <div className="calc-output">
-          <div className="output-left">
-            <span className="output-kicker">RECOMMENDED ARCHITECTURE</span>
-            <div className="output-tier-row">
-              <h3 className="output-tier-name">{computedTier}</h3>
-              <span className="output-tag">{estimatedDays} DAYS TO LAUNCH</span>
-            </div>
-            <p className="output-desc">
-              Tailored with responsive React components, zero-overhead hosting, and custom conversion paths for your industry.
-            </p>
-          </div>
-
-          <div className="output-right">
+      {/* Step 1: Select System Tier */}
+      <div className="scope-calc-group">
+        <span className="scope-step-label">01 / SELECT ARCHITECTURE TIER</span>
+        <div className="scope-tier-options">
+          {SYSTEMS.map((sys) => (
             <button
+              key={sys.id}
               type="button"
-              className="calc-apply-btn"
-              onClick={handleApply}
-              onMouseEnter={() => sound.playTick()}
+              className={`scope-option-btn ${systemId === sys.id ? 'is-selected' : ''}`}
+              onClick={() => {
+                sound?.playTick?.();
+                setApplied(false);
+                setSystemId(sys.id);
+              }}
             >
-              Lock In Scope & Enquire <span>→</span>
+              <span className="scope-opt-tier">{sys.tier}</span>
+              <strong>{sys.label}</strong>
+              <small>{sys.timeline}</small>
             </button>
-          </div>
+          ))}
         </div>
+      </div>
+
+      {/* Step 2: Operational Modules */}
+      <div className="scope-calc-group">
+        <span className="scope-step-label">02 / OPERATIONAL MODULES</span>
+        <div className="scope-extras-grid">
+          {EXTRAS.map((extra) => {
+            const active = extras.includes(extra.id);
+            return (
+              <button
+                key={extra.id}
+                type="button"
+                className={`scope-extra-chip ${active ? 'is-active' : ''}`}
+                onClick={() => toggleExtra(extra.id)}
+              >
+                <span>{active ? '✓' : '+'}</span> {extra.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Summary & Apply */}
+      <div className="scope-calc-footer">
+        <div className="scope-calc-summary">
+          <p className="scope-summary-title">
+            RECOMMENDED TIER: <strong>{selectedSystem.tier}</strong> ({selectedSystem.timeline})
+          </p>
+          <p className="scope-summary-desc">{selectedSystem.deliverable}</p>
+        </div>
+
+        <button type="button" className="hero-button" onClick={handleApply}>
+          {applied ? 'ATTACHED TO SCOPING FORM ✓' : 'ATTACH SCOPE TO AUDIT BRIEF ↗'}
+        </button>
       </div>
     </div>
   );

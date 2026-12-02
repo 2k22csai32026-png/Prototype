@@ -6045,136 +6045,6 @@ body.menu-open .game-launcher {
   }
 }
 
-/* =================================
-   LIGHTHOUSE PERFORMANCE SCORECARD
-================================= */
-
-.perf-badge-strip {
-  width: 100%;
-  background: #09090b;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 24px 5%;
-}
-
-.perf-badge-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-
-.perf-badge-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 10px;
-  letter-spacing: 2.5px;
-  font-weight: 700;
-  color: #71717a;
-}
-
-.perf-pulse-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 8px #4ade80;
-}
-
-.perf-badge-desc {
-  margin: 4px 0 0;
-  color: #a1a1aa;
-  font-size: 13px;
-  letter-spacing: 0.3px;
-}
-
-.perf-scores-grid {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.perf-score-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  transition: transform 0.25s ease;
-}
-
-.perf-score-item:hover {
-  transform: translateY(-2px);
-}
-
-.perf-ring-wrap {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.perf-ring-svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.perf-ring-bg {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
-  stroke-width: 3;
-}
-
-.perf-ring-fill {
-  fill: none;
-  stroke: #4ade80;
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 4px rgba(74, 222, 128, 0.5));
-}
-
-.perf-score-num {
-  position: absolute;
-  font-size: 12px;
-  font-weight: 800;
-  color: #f4f4f5;
-  font-family: monospace;
-}
-
-.perf-score-label {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: #71717a;
-  font-weight: 600;
-}
-
-.perf-badge-speed {
-  text-align: right;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  padding-left: 28px;
-}
-
-.perf-badge-speed strong {
-  display: block;
-  font-size: 20px;
-  font-weight: 800;
-  color: #4ade80;
-  font-family: monospace;
-  line-height: 1;
-}
-
-.perf-badge-speed span {
-  display: block;
-  margin-top: 4px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #71717a;
-}
 
 @media (max-width: 900px) {
   .perf-badge-inner {
@@ -7044,5 +6914,486 @@ body {
     background: rgba(8, 8, 8, 0.85);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* =================================
+   B2B REFACTOR ADDITIONS
+   Paste at the VERY BOTTOM of App.css
+   (after the final sticky-navbar block)
+================================= */
+
+/* ---------- Hero: long headline + two CTAs ---------- */
+
+.hero-content h1.hero-title-long {
+  font-size: clamp(36px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -2.5px;
+  max-width: 950px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-button-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.hero-button-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* ---------- Capabilities: 2x2 pillars ---------- */
+
+.pillars-grid {
+  grid-template-columns: repeat(2, 1fr);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pillars-grid .service-card {
+  border-right: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pillars-grid .service-card:nth-child(odd) {
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.service-card-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+}
+
+.pillars-grid .service-card p {
+  max-width: 460px;
+}
+
+/* ---------- Case studies ---------- */
+
+.case-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.case-steps dt {
+  color: #777777;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.case-steps dd {
+  color: #b5b5b5;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.featured-project + .featured-project {
+  margin-top: 60px;
+}
+
+.case-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #444444;
+  font-size: 11px;
+  letter-spacing: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent 0 14px,
+    rgba(255, 255, 255, 0.03) 14px 15px
+  );
+}
+
+/* ---------- Proprietary accelerators ---------- */
+
+.accelerators {
+  margin-top: 110px;
+}
+
+.accelerators-title {
+  margin: 20px 0 50px;
+  font-size: clamp(32px, 4.5vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -2.5px;
+  font-weight: 700;
+}
+
+.accelerators-title span {
+  color: #8f8f8f;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.accelerator-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.accelerator-card {
+  padding: 34px 30px 38px;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background 0.4s ease;
+}
+
+.accelerator-card:hover {
+  background: linear-gradient(145deg, #191919 0%, #0c0c0c 100%);
+}
+
+.accelerator-stack {
+  color: #777777;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.accelerator-card h4 {
+  margin-bottom: 14px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+}
+
+.accelerator-card p:last-child {
+  color: #9c9c9c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---------- Engagement & ownership (3 columns) ---------- */
+
+.ownership-section {
+  padding: 140px 5%;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ownership-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ownership-card {
+  min-height: 300px;
+  padding: 36px 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.ownership-num {
+  display: block;
+  margin-bottom: 70px;
+  color: #777777;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.ownership-card h3 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.ownership-card p {
+  max-width: 340px;
+  color: #9c9c9c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---------- Scoping form: select ---------- */
+
+.enquiry-field select {
+  width: 100%;
+  padding: 14px 0;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.enquiry-field select option {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.enquiry-field select:invalid {
+  color: #555555;
+}
+
+/* ---------- Footer: badge ---------- */
+
+.footer-badge {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 8px 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: #9a9a9a;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .accelerator-grid,
+  .ownership-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ownership-section {
+    padding: 100px 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1.hero-title-long {
+    font-size: clamp(30px, 9vw, 46px);
+    letter-spacing: -1px;
+    line-height: 1.05;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pillars-grid .service-card:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .accelerators {
+    margin-top: 70px;
+  }
+
+  .ownership-section {
+    padding: 64px 20px;
+  }
+
+  .ownership-card {
+    min-height: 0;
+    padding: 28px 22px;
+  }
+
+  .ownership-num {
+    margin-bottom: 36px;
+  }
+}
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 10px;
+  color: #0A66C2;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-link:hover {
+  color: #2B82D9;
+  transform: translateY(-2px);
+}
+
+/* ---------- System Scoping Tool (ScopeCalculator) ---------- */
+
+.scope-calculator-section {
+  padding: 120px 5%;
+  background: #080808;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.scope-calc-card {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px;
+  background: #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.scope-calc-head h2 {
+  margin: 14px 0 14px;
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -2px;
+}
+
+.scope-calc-head h2 span {
+  color: #8f8f8f;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.scope-calc-intro {
+  max-width: 640px;
+  color: #9c9c9c;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.scope-calc-group {
+  margin-top: 34px;
+}
+
+.scope-step-label {
+  display: block;
+  margin-bottom: 14px;
+  color: #777777;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+}
+
+/* Step 1: 3 Architecture Tier Cards */
+.scope-tier-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.scope-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 20px;
+  background: #060608;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+}
+
+.scope-option-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: #101014;
+}
+
+.scope-option-btn.is-selected {
+  border-color: #f8fafc;
+  background: #14141a;
+}
+
+.scope-opt-tier {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #8f8f8f;
+}
+
+.scope-option-btn strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.scope-option-btn small {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12px;
+  color: #9c9c9c;
+}
+
+/* Step 2: Operational Module Chips */
+.scope-extras-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.scope-extra-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  background: #060608;
+  color: #b5b5b5;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.scope-extra-chip:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.scope-extra-chip.is-active {
+  background: #f8fafc;
+  color: #080808;
+  border-color: #f8fafc;
+  font-weight: 600;
+}
+
+/* Footer Summary + CTA */
+.scope-calc-footer {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.scope-summary-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: #e2e8f0;
+}
+
+.scope-summary-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #9c9c9c;
+  max-width: 620px;
+}
+
+@media (max-width: 900px) {
+  .scope-tier-options {
+    grid-template-columns: 1fr;
+  }
+
+  .scope-calc-card {
+    padding: 28px 20px;
+  }
+
+  .scope-calculator-section {
+    padding: 72px 5%;
   }
 }

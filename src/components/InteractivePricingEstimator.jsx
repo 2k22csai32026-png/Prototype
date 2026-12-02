@@ -1,87 +1,152 @@
-// src/components/InteractivePricingEstimator.jsx
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { sound } from '../utils/soundEngine';
 
-export default function InteractivePricingEstimator({ onSelectTier }) {
-  const [pages, setPages] = useState(3);
-  const [needsAI, setNeedsAI] = useState(false);
-  const [hasDesign, setHasDesign] = useState(true);
+const TIER_CONFIG = {
+  foundation: {
+    name: 'FOUNDATION',
+    subtitle: 'B2B Web & Lead Engine',
+    timeline: '3–5 Business Days',
+    pillar: 'Pillar 01 — Web Engineering & SEO',
+    stack: 'React, Vite, Tailwind CSS, Cloudflare Pages',
+    summary:
+      'High-speed B2B platform or export catalog with WhatsApp/Web3Forms lead routing and technical SEO (sitemap.xml, llms.txt), deployed on your own cloud account.',
+  },
+  systems: {
+    name: 'SYSTEMS',
+    subtitle: 'Custom Portal & Backend API',
+    timeline: '6–10 Business Days',
+    pillar: 'Pillars 01 + 02 — Web + Python / FastAPI',
+    stack: 'React, Vite, Python, FastAPI, MongoDB Atlas / SQLite',
+    summary:
+      'Multi-page operational portal with role-based dashboards, REST APIs, and structured database storage to replace manual spreadsheets.',
+  },
+  automation: {
+    name: 'AUTOMATION',
+    subtitle: 'AI Workflows & Full Stack',
+    timeline: '8–14 Business Days',
+    pillar: 'Pillars 01 + 02 + 03 — Full Stack + AI',
+    stack: 'React, Python, FastAPI, Structured LLM / ML Pipelines',
+    summary:
+      'End-to-end web and backend system plus structured AI lead qualification, FAQ assistants with strict fallbacks, or automated scoring modules.',
+  },
+};
 
-  // Dynamic calculations
-  const recommendedTier = needsAI || pages > 6 ? 'DEEP SPACE' : pages > 1 ? 'ORBIT' : 'LIFTOFF';
-  const deliveryDays = recommendedTier === 'LIFTOFF' ? '3–5' : recommendedTier === 'ORBIT' ? '5–8' : '8–12';
+const ADDONS = [
+  {
+    id: 'seo',
+    label: 'Technical SEO & llms.txt Pack',
+    detail: 'Structured sitemap.xml, robots.txt, and AI-crawler indexing setup',
+  },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp Lead-Routing Pipeline',
+    detail: 'Instant structured lead handoff wired directly to your business number',
+  },
+  {
+    id: 'amc',
+    label: 'Annual Maintenance Contract (AMC)',
+    detail: 'Pillar 04 monthly uptime monitoring, updates, and security patches',
+  },
+];
+
+export default function InteractivePricingEstimator() {
+  const [selectedTier, setSelectedTier] = useState('systems');
+  const [selectedAddons, setSelectedAddons] = useState(['seo']);
+
+  const toggleAddon = (id) => {
+    sound?.playTick?.();
+    setSelectedAddons((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const active = TIER_CONFIG[selectedTier];
 
   return (
     <div className="estimator-box" data-reveal>
       <div className="estimator-header">
-        <span className="estimator-badge">⚡ INSTANT SCOPE CALCULATOR</span>
-        <h3>Customize Your Build Requirements</h3>
+        <p className="section-label">INTERACTIVE ARCHITECTURE CONFIGURATOR</p>
+        <h3>CONFIGURE YOUR SYSTEM SCOPE</h3>
+        <p className="estimator-sub">
+          Select a baseline tier and optional modules. All infrastructure (domains, hosting, databases, API keys) is registered directly under your company accounts.
+        </p>
       </div>
 
-      <div className="estimator-controls">
-        {/* Slider */}
-        <div className="estimator-field">
-          <div className="field-label-row">
-            <span>ESTIMATED PAGES / SECTIONS</span>
-            <strong>{pages} {pages === 1 ? 'Page (Landing)' : 'Sections'}</strong>
+      {/* Tier Selector */}
+      <div className="estimator-tiers" role="tablist" aria-label="Select engagement tier">
+        {Object.entries(TIER_CONFIG).map(([key, tier]) => (
+          <button
+            key={key}
+            type="button"
+            role="tab"
+            aria-selected={selectedTier === key}
+            className={`estimator-tier-btn ${selectedTier === key ? 'is-active' : ''}`}
+            onClick={() => {
+              sound?.playTick?.();
+              setSelectedTier(key);
+            }}
+          >
+            <span className="est-tier-name">{tier.name}</span>
+            <span className="est-tier-sub">{tier.subtitle}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Optional Modules */}
+      <div className="estimator-addons">
+        <p className="estimator-label">OPTIONAL MODULES &amp; CONTINUITY</p>
+        <div className="estimator-addon-grid">
+          {ADDONS.map((addon) => {
+            const checked = selectedAddons.includes(addon.id);
+            return (
+              <button
+                key={addon.id}
+                type="button"
+                aria-pressed={checked}
+                className={`estimator-addon-card ${checked ? 'is-checked' : ''}`}
+                onClick={() => toggleAddon(addon.id)}
+              >
+                <span className="est-check">{checked ? '✓' : '+'}</span>
+                <div>
+                  <strong>{addon.label}</strong>
+                  <p>{addon.detail}</p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Output Summary */}
+      <div className="estimator-summary">
+        <div className="est-summary-grid">
+          <div>
+            <span>SELECTED ARCHITECTURE</span>
+            <strong>
+              {active.name} — {active.subtitle}
+            </strong>
           </div>
-          <input
-            type="range"
-            min="1"
-            max="8"
-            value={pages}
-            onChange={(e) => {
-              setPages(Number(e.target.value));
-              sound?.playTick?.();
-            }}
-            className="estimator-slider"
-          />
+          <div>
+            <span>ESTIMATED DELIVERY</span>
+            <strong>{active.timeline}</strong>
+          </div>
+          <div>
+            <span>INFRASTRUCTURE MODEL</span>
+            <strong>100% Client-Owned (₹0 Lock-In)</strong>
+          </div>
         </div>
 
-        {/* Toggles */}
-        <div className="estimator-toggles">
-          <button
-            type="button"
-            className={`toggle-chip ${needsAI ? 'is-active' : ''}`}
-            onClick={() => {
-              setNeedsAI(!needsAI);
-              sound?.playTick?.();
-            }}
-          >
-            {needsAI ? '✓ 24/7 AI Lead Agent Added' : '+ Add AI Lead Agent'}
-          </button>
+        <p className="est-summary-text">{active.summary}</p>
+        <p className="est-summary-stack">
+          <span>CORE STACK:</span> {active.stack}
+        </p>
 
-          <button
-            type="button"
-            className={`toggle-chip ${!hasDesign ? 'is-active' : ''}`}
-            onClick={() => {
-              setHasDesign(!hasDesign);
-              sound?.playTick?.();
-            }}
-          >
-            {!hasDesign ? '✓ Branding & Logo Design Needed' : '+ I Already Have a Logo'}
-          </button>
+        <div className="est-summary-actions">
+          <Link to="/#contact" className="service-cta">
+            Request Fixed Quote for {active.name} <span>↗</span>
+          </Link>
         </div>
-      </div>
-
-      {/* Result Card */}
-      <div className="estimator-result">
-        <div>
-          <span className="result-kicker">OPTIMAL PACKAGE</span>
-          <h4 className="result-tier">{recommendedTier}</h4>
-          <p className="result-days">⏱ Estimated Turnaround: {deliveryDays} Business Days</p>
-        </div>
-
-        <a 
-          href="#contact" 
-          className="estimator-cta"
-          onClick={() => {
-            sound?.playBeep?.(850, 0.1, 'triangle');
-            onSelectTier?.(recommendedTier, `Custom estimate: ${pages} pages, AI: ${needsAI ? 'Yes' : 'No'}`);
-          }}
-        >
-          Lock In This Spec <span>→</span>
-        </a>
       </div>
     </div>
   );

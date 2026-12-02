@@ -17,7 +17,7 @@ export default function PerformanceBadge() {
         {/* Left descriptor */}
         <div className="perf-badge-meta">
           <span className="perf-badge-tag">
-            <span className="perf-pulse-dot" /> GOOGLE LIGHTHOUSE AUDIT
+            <span className="perf-pulse-dot" /> CORE WEB VITALS &amp; BENCHMARKS
           </span>
           <p className="perf-badge-desc">
             Sub-second first contentful paint. Zero runtime bloat.
@@ -55,7 +55,7 @@ export default function PerformanceBadge() {
 
         {/* Speed tag */}
         <div className="perf-badge-speed">
-<strong>{'< 0.8s'}</strong>
+          <strong>{'< 0.8s'}</strong>
           <span>4G LOAD SPEED</span>
         </div>
 

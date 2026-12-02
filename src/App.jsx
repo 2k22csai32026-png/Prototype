@@ -16,13 +16,22 @@ import './App.css'
 import ChatWidget from './ChatWidget'
 import { sound } from './utils/soundEngine'
 import ScopeCalculator from './components/ScopeCalculator'
-import PerformanceBadge from './components/PerformanceBadge'
+// import PerformanceBadge from './components/PerformanceBadge'
 import { useTilt } from './hooks/useTilt'
 import InteractivePricingEstimator from './components/InteractivePricingEstimator'
-import InstantPrototypeGenerator from './components/InstantPrototypeGenerator';
+import InstantPrototypeGenerator from './components/InstantPrototypeGenerator'
 
 /* =================================
-   PORTFOLIO DATA
+   SITE CONSTANTS
+   TODO: replace the two social URLs with your real pages
+================================= */
+
+const CONTACT_EMAIL = 'prototype.tech.webdev@gmail.com'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/prototype-tech-webdev-29599b449/'
+
+
+/* =================================
+   PORTFOLIO DATA (used by /projects/:slug pages)
 ================================= */
 
 const projects = [
@@ -30,12 +39,12 @@ const projects = [
     slug: 'pcp-media',
     titleTop: 'PCP',
     titleBottom: 'MEDIA.',
-    category: 'DIGITAL MARKETING AGENCY WEBSITE',
+    category: 'AGENCY DIGITAL INFRASTRUCTURE & AUTOMATED LEAD FUNNEL',
     summary:
-      'A high-performance frontend website designed and engineered for PCP Media, highlighting services, creative campaign work, and brand authority through an editorial digital experience.',
+      'Agency digital infrastructure with multi-page routing, an interactive chatbot, and WhatsApp lead capture for PCP Media.',
     pageSummary:
-      'A bespoke agency web interface developed to elevate digital marketing service tiers, showcase high-converting client case studies, and generate inbound B2B client enquiries.',
-    tags: ['WEB DESIGN', 'REACT', 'RESPONSIVE UI', 'CLIENT PRODUCTION'],
+      'A multi-page agency platform built for PCP Media, combining service showcases and case studies with an interactive chatbot and WhatsApp lead capture to route inbound B2B enquiries.',
+    tags: ['REACT', 'CHATBOT', 'WHATSAPP LEADS', 'CLIENT PRODUCTION'],
     cover: {
       src: '/images/projects/pcp-1.png',
       alt: 'PCP Media agency website interface',
@@ -46,17 +55,17 @@ const projects = [
       { src: '/images/projects/pcp-4.png', alt: 'PCP Media brand storytelling' },
       { src: '/images/projects/pcp-5.png', alt: 'PCP Media responsive mobile view' },
     ],
-    overviewTop: 'BESPOKE DIGITAL',
-    overviewBottom: 'AGENCY PLATFORM.',
+    overviewTop: 'AGENCY DIGITAL',
+    overviewBottom: 'INFRASTRUCTURE.',
     highlights: [
-      'Engineered with Fast-Loading Semantic Architecture',
-      'High-Conversion Service & Case Study Showcase',
-      'Dynamic Responsive Adaptation Across All Breakpoints',
-      'Optimized Visual Flow and Lead-Generation CTAs',
-      'Seamless Brand Expression with High Visual Polish',
+      'React multi-page routing with fast-loading semantic architecture',
+      'Interactive chatbot for first-line enquiry handling',
+      'WhatsApp lead capture wired into the enquiry flow',
+      'Service and case study showcase built for B2B credibility',
+      'Responsive adaptation across all breakpoints',
     ],
     ctaText:
-      "Need a modern, commanding digital identity for your agency or service business? Let's build an interface that earns immediate credibility.",
+      "Need dependable digital infrastructure and an automated lead funnel for your business? Let's scope it together.",
     liveUrl: 'https://www.pcpmedia.in',
   },
   {
@@ -160,12 +169,103 @@ const projects = [
   },
 ]
 
+/* =================================
+   CAPABILITIES (4 PILLARS)
+================================= */
+
+const PILLARS = [
+  {
+    title: 'B2B Web Engineering & Portals',
+    text: 'High-speed React & Vite platforms, B2B export catalogs, and institutional portals engineered for 99+ PageSpeed scores and technical SEO (sitemap.xml, llms.txt).',
+  },
+  {
+    title: 'Custom Backend & Data Systems',
+    text: 'Scalable Python & FastAPI architectures, secure authentication, and lightweight databases (MongoDB Atlas / SQLite) built to replace manual spreadsheets.',
+  },
+  {
+    title: 'AI Lead & Workflow Automation',
+    text: 'Automated WhatsApp and web lead-routing pipelines, custom AI customer-support assistants, and automated document processing.',
+  },
+  {
+    title: 'Managed Maintenance & AMC',
+    text: 'Continuous uptime monitoring, security patching, content updates, and monthly performance audits under predictable Annual Maintenance Contracts.',
+  },
+]
+
+/* =================================
+   CASE STUDIES (Challenge → Architecture → Impact)
+================================= */
+
+const CASE_STUDIES = [
+  {
+    slug: 'pcp-media',
+    label: 'AGENCY DIGITAL INFRASTRUCTURE & AUTOMATED LEAD FUNNEL',
+    titleTop: 'PCP',
+    titleBottom: 'MEDIA.',
+    img: '/images/projects/pcp-1.png',
+    imgAlt: 'PCP Media agency website interface',
+    liveUrl: 'https://www.pcpmedia.in',
+    challenge:
+      'A digital marketing agency needed a credible, fast web presence and a dependable way to turn inbound interest into qualified conversations.',
+    architecture:
+      'React multi-page routing, an interactive chatbot for first-line enquiries, and WhatsApp lead capture, deployed on client-owned hosting.',
+    impact:
+      'One owned platform that presents services and work clearly and routes every enquiry to the team through a single, automated channel.',
+    tags: ['REACT', 'CHATBOT', 'WHATSAPP LEAD CAPTURE'],
+  },
+  {
+    label: 'INTERNATIONAL BUYER CATALOG & DIRECT INQUIRY ARCHITECTURE',
+    titleTop: 'B2B EXPORT',
+    titleBottom: 'SHOWROOM.',
+    challenge:
+      'Manufacturing and export businesses lose overseas buyers when product information is scattered across PDFs, chats, and slow, desktop-only sites.',
+    architecture:
+      'A mobile-first digital showroom with a structured product catalog and a direct inquiry flow that lets international buyers reach the business in one step.',
+    impact:
+      'A single shareable catalog link for buyers worldwide, with enquiries arriving in a consistent format ready for follow-up.',
+    tags: ['MOBILE-FIRST', 'PRODUCT CATALOG', 'DIRECT INQUIRY'],
+  },
+]
+
+const ACCELERATORS = [
+  {
+    name: 'Academic Management Portal',
+    stack: 'PYTHON · FASTAPI',
+    text: 'Attendance tracking, timetables, internal marks, and faculty consoles. Customized for colleges and training institutes.',
+  },
+  {
+    name: 'Spam Detection Engine',
+    stack: 'PYTHON · ML',
+    text: 'A trained classifier that filters spam from enquiry forms, messages, and inbound lead streams.',
+  },
+  {
+    name: 'Deterministic Resume ATS Scorer',
+    stack: 'PYTHON · RULE-BASED',
+    text: 'Transparent, repeatable resume scoring against a job description. Built for HR teams and recruitment workflows.',
+  },
+]
+
+const OWNERSHIP = [
+  {
+    title: '100% Client-Owned Infrastructure',
+    text: "Domains, cloud hosting, and API keys are set up directly under the client's company account. Zero agency lock-in or hidden markups.",
+  },
+  {
+    title: 'Fixed-Milestone Delivery',
+    text: 'Transparent scope, a 50% kickoff milestone, and live staging previews before final deployment.',
+  },
+  {
+    title: 'Annual Maintenance Contracts (AMC)',
+    text: 'Optional low-cost monthly engineering retainers for post-launch updates, uptime monitoring, and SEO maintenance.',
+  },
+]
+
 const MARQUEE_ITEMS = [
   'REACT + VITE',
-  'ZERO BLOAT CODE',
-  'SUB-SECOND LOAD TIMES',
-  'BESPOKE INTERFACES',
-  'MOBILE FIRST ARCHITECTURE',
+  'PYTHON + FASTAPI',
+  'AI LEAD AUTOMATION',
+  'CLIENT-OWNED INFRASTRUCTURE',
+  'ZERO VENDOR LOCK-IN',
   'BUILT TO CONVERT',
 ]
 
@@ -201,6 +301,13 @@ const TEMPLATES = [
     text: 'A minimalist horizontal showcase for architects, industrial designers, and visual production studios.',
     tags: ['MINIMALIST', 'CASE STUDIES', 'COMING SOON'],
   },
+]
+
+const SOLUTION_CATEGORIES = [
+  'B2B Website / Export Catalog',
+  'Custom Portal / Backend API',
+  'AI Chatbot / Lead Automation',
+  'Annual Maintenance / Speed Audit',
 ]
 
 /* =================================
@@ -459,9 +566,9 @@ function Marquee() {
 
 const NAV_ITEMS = [
   ['Home', '#home'],
-  ['Services', '#services'],
-  ['Work', '#work'],
-  ['Templates', '#templates'],
+  ['Capabilities', '#services'],
+  ['Case Studies', '#work'],
+  ['Demos', '#templates'],
   ['Pricing', '/pricing'],
   ['Contact', '#contact'],
 ]
@@ -588,12 +695,7 @@ function Navbar({ onLogoClick }) {
 
         <div className="menu-footer">
           <p>HAVE A PROJECT IN MIND?</p>
-          <a href="mailto:prototype.tech.webdev@gmail.com">
-            prototype.tech.webdev@gmail.com
-          </a>
-          <a href="tel:+918957549660">
-            +91 89575 49660
-          </a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         </div>
       </div>
     </nav>
@@ -609,29 +711,42 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-main" data-reveal>
         <div className="footer-brand">
-          <p className="footer-kicker">INDEPENDENT DIGITAL STUDIO</p>
+          <p className="footer-kicker">SOFTWARE ENGINEERING & AI AUTOMATION</p>
           <div className="footer-logo">
             PROTOTYPE<span>®</span>
           </div>
           <p className="footer-tagline">
-            Engineering bespoke web experiences, interactive applications, and performance-driven interfaces from idea to deployment.
+            PROTOTYPE — Kanpur, Uttar Pradesh, India. Scalable web platforms, backend systems, and AI automation deployed on infrastructure you own.
           </p>
         </div>
 
         <div className="footer-connect">
           <p className="footer-kicker">PROJECT ENQUIRIES & PARTNERSHIPS</p>
           <h3>
-            LET'S CREATE
+            LET'S ENGINEER
             <br />
-            <span>SOMETHING REMARKABLE.</span>
+            <span>YOUR NEXT SYSTEM.</span>
           </h3>
 
           <div className="footer-contact-links">
-            <a href="mailto:prototype.tech.webdev@gmail.com">
-              prototype.tech.webdev@gmail.com ↗
-            </a>
-            <a href="tel:+918957549660">
-              +91 89575 49660
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL} ↗</a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="footer-social-link"
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+              </svg>
             </a>
           </div>
         </div>
@@ -640,26 +755,15 @@ function Footer() {
       <div className="footer-divider" />
 
       <div className="footer-bottom">
-        <p>© 2027 PROTOTYPE STUDIO. ALL RIGHTS RESERVED.</p>
+        <p>© {new Date().getFullYear()} PROTOTYPE. ALL RIGHTS RESERVED.</p>
         <p className="footer-credit">
-          DESIGNED & DEVELOPED BY <span>GAURAV</span>
+          ENGINEERED BY <span>GAURAV</span>
         </p>
-        <p className="footer-signature">
-          FROM IDEA TO INTERFACE.
-        </p>
+        <p className="footer-signature">KANPUR, INDIA.</p>
       </div>
     </footer>
   )
 }
-
-const ENQUIRY_SERVICES = [
-  'Business Website',
-  'Landing Page',
-  'Frontend Development',
-  'Custom Web App / Portal',
-]
-
-const ENQUIRY_PLANS = ['LIFTOFF', 'ORBIT', 'DEEP SPACE', 'Custom Consultation']
 
 function TiltCard({ children, className, ...rest }) {
   const tiltRef = useTilt(10)
@@ -676,28 +780,27 @@ function TiltCard({ children, className, ...rest }) {
 
 function Home() {
   usePageMeta(
-    'PROTOTYPE — Independent Digital Studio',
-    'PROTOTYPE creates modern, responsive websites, landing pages and bespoke frontend experiences with exceptional speed and precision.'
+    'PROTOTYPE — Custom Software Engineering & AI Automation',
+    'PROTOTYPE builds scalable web platforms, backend APIs, and automated lead-capture systems deployed on your own cloud infrastructure with zero vendor lock-in.'
   )
 
-  // Item 2: Initialize intro state safely from sessionStorage to prevent re-triggering & remove text flashing delay
   const [showIntro, setShowIntro] = useState(() => {
     try {
-      return !sessionStorage.getItem('prototypeIntroShown');
+      return !sessionStorage.getItem('prototypeIntroShown')
     } catch {
-      return true;
+      return true
     }
-  });
+  })
 
   const [introRun, setIntroRun] = useState(0)
   const introTimer = useRef(null)
 
-  const handleApplyScope = ({ service, plan, note }) => {
+  const handleApplyScope = ({ note }) => {
     setFormData((prev) => ({
       ...prev,
-      service: service || prev.service,
-      plan: plan || prev.plan,
-      message: prev.message ? `${prev.message}\n\n[Scope Estimate]: ${note}` : `[Scope Estimate]: ${note}`
+      message: prev.message
+        ? `${prev.message}\n\n[Scope Estimate]: ${note}`
+        : `[Scope Estimate]: ${note}`,
     }))
   }
 
@@ -727,7 +830,6 @@ function Home() {
   }
 
   useEffect(() => {
-    // Check for prefers-reduced-motion to auto-skip intro
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (mediaQuery.matches && showIntro) {
       handleSkipIntro()
@@ -746,108 +848,110 @@ function Home() {
 
   const [formData, setFormData] = useState({
     name: '',
-    email: '',
-    phone: '', 
     company: '',
-    service: '',
-    plan: '',
-    message: ''
+    contact: '',
+    category: '',
+    message: '',
   })
 
   const [formStatus, setFormStatus] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const requiredFilled = [formData.name, formData.email, formData.message]
-    .filter((v) => v.trim()).length
+  const requiredFilled = [
+    formData.name,
+    formData.company,
+    formData.contact,
+    formData.category,
+    formData.message,
+  ].filter((v) => v.trim()).length
 
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prevData) => ({
       ...prevData,
-      [name]: value
+      [name]: value,
     }))
   }
 
-  const pickChip = (field, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: prev[field] === value ? '' : value
-    }))
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault()
 
-const handleSubmit = async (e) => {
-  e.preventDefault()
-
-  // Honeypot: a checkbox's .value is always "on", so test .checked
-  if (e.target.elements.botcheck?.checked) {
-    setFormStatus('Enquiry transmitted successfully. We will respond within 24 hours.')
-    return
-  }
-
-  setIsSubmitting(true)
-  setFormStatus('Transmitting enquiry...')
-
-  const data = new FormData(e.target)
-  // .set (not .append) so phone/company aren't sent twice
-  data.set('access_key', '0720abdd-5fb9-4159-8184-7b610ce7109f')
-  data.set('subject', `New Project Enquiry from ${formData.name.trim()}`)
-  data.set('from_name', 'PROTOTYPE Studio')
-  data.set('name', formData.name.trim())
-  data.set('email', formData.email.trim())
-  data.set('phone', formData.phone.trim() || 'Not provided')
-  data.set('company', formData.company.trim() || 'Not provided')
-  data.set('service', formData.service || 'Not selected')
-  data.set('plan', formData.plan || 'Not selected')
-  data.set('message', formData.message.trim())
-
-  try {
-    const response = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      body: data,
-    })
-    const result = await response.json()
-
-    if (result.success) {
+    // Honeypot: a checkbox's .value is always "on", so test .checked
+    if (e.target.elements.botcheck?.checked) {
       setFormStatus('Enquiry transmitted successfully. We will respond within 24 hours.')
-      setFormData({ name: '', email: '', phone: '', company: '', service: '', plan: '', message: '' })
-      e.target.reset()
-    } else {
-      setFormStatus(result.message || 'Something went wrong. Please try again.')
+      return
     }
-  } catch (error) {
-    setFormStatus('Unable to connect. You can reach us directly at prototype.tech.webdev@gmail.com')
-  } finally {
-    setIsSubmitting(false)
+
+    setIsSubmitting(true)
+    setFormStatus('Transmitting enquiry...')
+
+    const contact = formData.contact.trim()
+    const contactIsEmail = contact.includes('@')
+
+    const data = new FormData(e.target)
+    data.set('access_key', '0720abdd-5fb9-4159-8184-7b610ce7109f')
+    data.set('subject', `New Project Enquiry from ${formData.name.trim()}`)
+    data.set('from_name', 'PROTOTYPE')
+    data.set('name', formData.name.trim())
+    data.set('company', formData.company.trim())
+    data.set('contact', contact)
+    // Web3Forms uses "email" as the reply-to address, so only set it for real emails
+    if (contactIsEmail) {
+      data.set('email', contact)
+    } else {
+      data.delete('email')
+      data.set('whatsapp', contact)
+    }
+    data.set('solution_category', formData.category)
+    data.set('message', formData.message.trim())
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: data,
+      })
+      const result = await response.json()
+
+      if (result.success) {
+        setFormStatus('Enquiry transmitted successfully. We will respond within 24 hours.')
+        setFormData({ name: '', company: '', contact: '', category: '', message: '' })
+        e.target.reset()
+      } else {
+        setFormStatus(result.message || 'Something went wrong. Please try again.')
+      }
+    } catch (error) {
+      setFormStatus(`Unable to connect. You can reach us directly at ${CONTACT_EMAIL}`)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
-}
 
   return (
     <main className="prototype-app">
-      {/* INTRO SCREEN with active skip button */}
       {showIntro && (
-  <div className="ix" key={introRun}>
-    <div className="ix-stars" />
+        <div className="ix" key={introRun}>
+          <div className="ix-stars" />
 
-    <div className="ix-stage">
-      <div className="ix-planet" />
+          <div className="ix-stage">
+            <div className="ix-planet" />
 
-      <div className="ix-orbit ix-o1"><i /></div>
-      <div className="ix-orbit ix-o2"><i /></div>
-      <div className="ix-orbit ix-o3"><i /></div>
+            <div className="ix-orbit ix-o1"><i /></div>
+            <div className="ix-orbit ix-o2"><i /></div>
+            <div className="ix-orbit ix-o3"><i /></div>
 
-      <div className="ix-p">P</div>
-    </div>
+            <div className="ix-p">P</div>
+          </div>
 
-    <div className="ix-word">PROTOTYPE</div>
-    <div className="ix-caption">FROM IDEA TO INTERFACE</div>
+          <div className="ix-word">PROTOTYPE</div>
+          <div className="ix-caption">FROM IDEA TO INTERFACE</div>
 
-    <div className="ix-bar"><span /></div>
+          <div className="ix-bar"><span /></div>
 
-    <button className="intro-skip-btn" onClick={handleSkipIntro}>
-      SKIP INTRO ↗
-    </button>
-  </div>
-)}
+          <button className="intro-skip-btn" onClick={handleSkipIntro}>
+            SKIP INTRO ↗
+          </button>
+        </div>
+      )}
 
       {/* HERO SECTION */}
       <section className="hero-screen" id="home">
@@ -856,200 +960,185 @@ const handleSubmit = async (e) => {
         <div className="hero-content">
           <p className="availability">
             <span className="availability-dot" />
-            ACCEPTING NEW CLIENT COMMISSIONS — Q1 2027
+            ENTERPRISE &amp; B2B SOLUTIONS — Q4 2026
           </p>
 
-          <p className="eyebrow">
-            INDEPENDENT DIGITAL STUDIO
-          </p>
-
-          <h1>
-            FROM IDEA
-            <br />
-            TO <span>INTERFACE.</span>
+          <h1 className="hero-title-long">
+            Web Platforms, APIs &amp; Automation{' '}
+            <span>Built on Infrastructure You Own.</span>
           </h1>
 
           <p className="hero-description">
-            We architect and build precision-engineered websites and high-impact digital experiences for forward-thinking brands and founders.
+            PROTOTYPE engineers fast web applications, custom backends, and automated lead systems deployed directly on your own accounts—with zero vendor lock-in.
           </p>
 
-          <a href="#contact" className="hero-button">
-            Start a project <span>↗</span>
-          </a>
-
-          {/* Item 5 fix: hero side note placed inside hero-screen container */}
-          {/* <div className="hero-side-note">
-            <span>OUR PHILOSOPHY</span>
-            <h2>
-              SPEED. PRECISION.
-              <br />
-              DISTINCTION.
-            </h2>
-          </div> */}
+          <div className="hero-actions">
+            <a href="#contact" className="hero-button">
+              Book a Free Technical Audit <span>↗</span>
+            </a>
+            <a href="#services" className="hero-button hero-button-secondary">
+              Explore Capabilities <span>↓</span>
+            </a>
+          </div>
         </div>
 
         <div className="hero-footer">
-          <span>DESIGN. DEVELOP. DEPLOY.</span>
+          <span>DESIGN. ENGINEER. DEPLOY.</span>
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
       {/* PERFORMANCE SCORECARD */}
-      <PerformanceBadge />
+      {/* <PerformanceBadge /> */}
 
       {/* SCROLLING MARQUEE */}
       <Marquee />
 
-      {/* SERVICES SECTION */}
+      {/* CAPABILITIES SECTION */}
       <section className="services-section" id="services">
         <div className="services-heading" data-reveal>
-          <p className="section-label">
-            WHAT WE DO
-          </p>
+          <p className="section-label">CAPABILITIES</p>
 
           <h2>
-            DIGITAL SOLUTIONS.
+            FOUR PILLARS.
             <br />
-            <span>BUILT WITH PURPOSE.</span>
+            <span>ONE ENGINEERING PARTNER.</span>
           </h2>
 
           <p className="services-intro">
-            PROTOTYPE blends clean component architecture with striking visual design to deliver websites that look exceptional and drive measurable action.
+            From high-speed B2B platforms to backend systems and AI automation, every engagement is built on infrastructure you own and can take anywhere.
           </p>
         </div>
 
-        <div className="services-grid">
-          <TiltCard className="service-card" data-reveal="0">
-            <Link to="/services/business-websites">
-              <span className="service-number">01 / 03</span>
-              <h3>Business Websites</h3>
-              <p>
-                Authoritative, high-performance websites engineered to establish strong brand presence and communicate services with clarity.
-              </p>
-              <span className="service-arrow">↗</span>
-            </Link>
-          </TiltCard>
-
-          <TiltCard className="service-card" data-reveal="1">
-            <Link to="/services/landing-pages">
-              <span className="service-number">02 / 03</span>
-              <h3>Landing Pages</h3>
-              <p>
-                Conversion-focused single-page experiences built to present offers clearly and turn visitors into qualified leads.
-              </p>
-              <span className="service-arrow">↗</span>
-            </Link>
-          </TiltCard>
-
-          <TiltCard className="service-card" data-reveal="2">
-            <Link to="/services/frontend-development">
-              <span className="service-number">03 / 03</span>
-              <h3>Custom Frontend</h3>
-              <p>
-                Tailored React web applications and modular interfaces with smooth interactions, clean code, and zero runtime bloat.
-              </p>
-              <span className="service-arrow">↗</span>
-            </Link>
-          </TiltCard>
+        <div className="services-grid pillars-grid">
+          {PILLARS.map((p, i) => (
+            <TiltCard className="service-card" data-reveal={i} key={p.title}>
+              <div className="service-card-inner">
+                <span className="service-number">
+                  {String(i + 1).padStart(2, '0')} / {String(PILLARS.length).padStart(2, '0')}
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            </TiltCard>
+          ))}
         </div>
       </section>
 
-      {/* WORK SECTION */}
+      {/* CASE STUDIES */}
       <section className="work-section" id="work">
         <div className="work-heading" data-reveal>
-          <p className="section-label">
-            SELECTED WORK
-          </p>
+          <p className="section-label">CASE STUDIES</p>
 
           <h2>
-            PROVEN CLIENT
+            CHALLENGE. ARCHITECTURE.
             <br />
-            <span>PRODUCTION.</span>
+            <span>IMPACT.</span>
           </h2>
 
           <p className="work-intro">
-            A showcase of digital products and client websites designed and shipped with rigorous attention to detail.
+            How PROTOTYPE turns a business problem into a deployed, client-owned system.
           </p>
         </div>
 
-        {projects.filter((p) => !p.demo).map((project, index) => (
-          <Fragment key={project.slug}>
+        {CASE_STUDIES.map((cs, index) => (
+          <Fragment key={cs.titleTop + cs.titleBottom}>
             <div className="featured-project">
               <div className="project-image" data-reveal>
-                <ProjectImage
-                  src={project.cover.src}
-                  alt={project.cover.alt}
-                />
+                {cs.img ? (
+                  <ProjectImage src={cs.img} alt={cs.imgAlt} />
+                ) : (
+                  <div className="case-placeholder">
+                    <span>EXPORT SHOWROOM</span>
+                  </div>
+                )}
                 <div className="project-image-overlay">
-                  <span>
-                    {index === 0 ? 'FEATURED CLIENT RELEASE' : 'CLIENT RELEASE'}
-                  </span>
+                  <span>{cs.img ? 'CLIENT RELEASE' : 'B2B CASE STUDY'}</span>
                 </div>
               </div>
 
               <div className="project-info" data-reveal="1">
                 <div>
                   <p className="project-number">
-                    {String(index + 1).padStart(2, '0')} / LIVE CASE STUDY
+                    {String(index + 1).padStart(2, '0')} / CASE STUDY
                   </p>
                   <h3>
-                    {project.titleTop}
+                    {cs.titleTop}
                     <br />
-                    <span>{project.titleBottom}</span>
+                    <span>{cs.titleBottom}</span>
                   </h3>
                 </div>
 
                 <div className="project-details">
-                  <p className="project-category">
-                    {project.category}
-                  </p>
-                  <p className="project-description">
-                    {project.summary}
-                  </p>
+                  <p className="project-category">{cs.label}</p>
+
+                  <dl className="case-steps">
+                    <div>
+                      <dt>CHALLENGE</dt>
+                      <dd>{cs.challenge}</dd>
+                    </div>
+                    <div>
+                      <dt>ARCHITECTURE</dt>
+                      <dd>{cs.architecture}</dd>
+                    </div>
+                    <div>
+                      <dt>IMPACT</dt>
+                      <dd>{cs.impact}</dd>
+                    </div>
+                  </dl>
 
                   <div className="project-tags">
-                    {project.tags.map((tag) => (
+                    {cs.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
 
-                  <div className="project-actions">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="project-details-btn"
-                    >
-                      View Case Study <span>→</span>
-                    </Link>
-
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="live-project-btn"
+                  {cs.slug && (
+                    <div className="project-actions">
+                      <Link
+                        to={`/projects/${cs.slug}`}
+                        className="project-details-btn"
                       >
-                        Live Website <span>↗</span>
-                      </a>
-                    )}
-                  </div>
+                        View Case Study <span>→</span>
+                      </Link>
+
+                      {cs.liveUrl && (
+                        <a
+                          href={cs.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="live-project-btn"
+                        >
+                          Live Website <span>↗</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
-
-            {project.gallery.length > 0 && (
-              <div className="project-gallery">
-                {project.gallery.map((image, i) => (
-                  <ProjectImage
-                    key={image.src}
-                    src={image.src}
-                    alt={image.alt}
-                    data-reveal={i % 2}
-                  />
-                ))}
-              </div>
-            )}
           </Fragment>
         ))}
+
+        {/* PROPRIETARY ACCELERATORS */}
+        <div className="accelerators" data-reveal>
+          <p className="section-label">PROPRIETARY ACCELERATORS</p>
+          <h3 className="accelerators-title">
+            READY-TO-DEPLOY MODULES,
+            <br />
+            <span>CUSTOMIZED FOR YOU.</span>
+          </h3>
+
+          <div className="accelerator-grid">
+            {ACCELERATORS.map((a, i) => (
+              <div className="accelerator-card" key={a.name} data-reveal={i}>
+                <p className="accelerator-stack">{a.stack}</p>
+                <h4>{a.name}</h4>
+                <p>{a.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* TEMPLATES SECTION */}
@@ -1062,7 +1151,7 @@ const handleSubmit = async (e) => {
             <span>STARTING POINTS.</span>
           </h2>
           <p className="work-intro">
-            Full-featured concept websites illustrating industry workflows. Select a foundation and we customize every layout and component to your brand.
+            Full-featured concept builds illustrating industry workflows. Select a foundation and we customize every layout and component to your brand.
           </p>
         </div>
 
@@ -1176,7 +1265,7 @@ const handleSubmit = async (e) => {
             <div className="trust-icon">{'</>'}</div>
             <h3>CLEAN STACK</h3>
             <p>
-              Built with React, Vite, and modern CSS for instant loading, top-tier SEO, and low maintenance overhead.
+              Built with React, Vite, Python, and modern CSS for instant loading, top-tier SEO, and low maintenance overhead.
             </p>
           </div>
         </div>
@@ -1244,12 +1333,12 @@ const handleSubmit = async (e) => {
             <div className="faq-answer">
               <div>
                 <p>
-                  You retain direct ownership of your domain and hosting accounts for long-term independence. We configure the DNS, SSL, and hosting pipelines (such as Cloudflare Pages or Netlify) at no extra complication.
+                  Domains, cloud hosting, and API keys are set up directly under your company account for long-term independence. We configure the DNS, SSL, and hosting pipelines (such as Cloudflare Pages or Netlify) with no hidden markups.
                 </p>
               </div>
             </div>
           </details>
-      </div>
+        </div>
       </section>
 
       {/* SCOPE CALCULATOR */}
@@ -1264,30 +1353,45 @@ const handleSubmit = async (e) => {
         </div>
       </section>
 
+      {/* ENGAGEMENT & OWNERSHIP MODEL */}
+      <section className="ownership-section" id="engagement">
+        <div className="work-heading" data-reveal>
+          <p className="section-label">ENGAGEMENT & OWNERSHIP MODEL</p>
+          <h2>
+            ZERO LOCK-IN.
+            <br />
+            <span>FULL OWNERSHIP.</span>
+          </h2>
+        </div>
+
+        <div className="ownership-grid">
+          {OWNERSHIP.map((o, i) => (
+            <div className="ownership-card" key={o.title} data-reveal={i}>
+              <span className="ownership-num">0{i + 1}.</span>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* CONTACT SECTION */}
       <section className="contact-section" id="contact">
         <div className="contact-heading" data-reveal>
-          <p className="section-label">
-            INITIATE ENGAGEMENT
-          </p>
+          <p className="section-label">PROJECT SCOPING</p>
 
           <h2>
-            HAVE A PROJECT?
+            BOOK A FREE
             <br />
-            <span>LET'S BUILD IT.</span>
+            <span>TECHNICAL AUDIT.</span>
           </h2>
 
           <p className="contact-intro">
-            Tell us about your brand goals, target timeline, or desired deliverables. We review every brief and reply within 24 hours.
+            Tell us about your business goal and current setup. We review every brief and reply within 24 hours with a clear next step.
           </p>
 
           <div className="contact-direct">
-            <a href="mailto:prototype.tech.webdev@gmail.com">
-              prototype.tech.webdev@gmail.com
-            </a>
-            <a href="tel:+918957549660">
-              +91 89575 49660
-            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
         </div>
 
@@ -1300,23 +1404,23 @@ const handleSubmit = async (e) => {
 
           <div className="enquiry-top">
             <span className="enquiry-status">
-              <i /> DIRECT STUDIO INTAKE
+              <i /> ENTERPRISE PROJECT SCOPING
             </span>
             <span className="enquiry-code">PRJ—{new Date().getFullYear()}</span>
           </div>
 
           <div className="enquiry-progress" aria-hidden="true">
-            <span style={{ transform: `scaleX(${requiredFilled / 3})` }} />
+            <span style={{ transform: `scaleX(${requiredFilled / 5})` }} />
           </div>
 
           <div className="enquiry-row">
             <div className="enquiry-field">
-              <label htmlFor="enquiry-name"><b>01</b> YOUR NAME</label>
+              <label htmlFor="enquiry-name"><b>01</b> FULL NAME</label>
               <input
                 id="enquiry-name"
                 type="text"
                 name="name"
-                placeholder="Enter your name"
+                placeholder="Enter your full name"
                 autoComplete="name"
                 value={formData.name}
                 onChange={handleChange}
@@ -1325,88 +1429,56 @@ const handleSubmit = async (e) => {
             </div>
 
             <div className="enquiry-field">
-              <label htmlFor="enquiry-email"><b>02</b> EMAIL ADDRESS</label>
+              <label htmlFor="enquiry-company"><b>02</b> COMPANY / ORGANIZATION</label>
               <input
-                id="enquiry-email"
-                type="email"
-                name="email"
-                placeholder="you@company.com"
-                autoComplete="email"
-                value={formData.email}
+                id="enquiry-company"
+                type="text"
+                name="company"
+                placeholder="Your organization name"
+                autoComplete="organization"
+                value={formData.company}
                 onChange={handleChange}
                 required
               />
             </div>
           </div>
 
-          <div className="enquiry-row">
-            <div className="enquiry-field">
-              <label htmlFor="enquiry-phone"><b>03</b> PHONE NUMBER <em>optional</em></label>
-              <input
-                id="enquiry-phone"
-                type="tel"
-                name="phone"
-                placeholder="+91 98765 43210"
-                autoComplete="tel"
-                value={formData.phone || ''}
-                onChange={handleChange}
-              />
-            </div>
-
-            <div className="enquiry-field">
-              <label htmlFor="enquiry-company"><b>04</b> COMPANY / BRAND <em>optional</em></label>
-              <input
-                id="enquiry-company"
-                type="text"
-                name="company"
-                placeholder="Your organization or project name"
-                autoComplete="organization"
-                value={formData.company}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
-
-          <div className="enquiry-chips">
-            <p><b>05</b> SERVICE DISCIPLINE <em>optional</em></p>
-            <div>
-              {ENQUIRY_SERVICES.map((s) => (
-                <button
-                  type="button"
-                  key={s}
-                  className={`chip ${formData.service === s ? 'is-active' : ''}`}
-                  aria-pressed={formData.service === s}
-                  onClick={() => pickChip('service', s)}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="enquiry-chips">
-            <p><b>06</b> ESTIMATED TIER <em>optional</em></p>
-            <div>
-              {ENQUIRY_PLANS.map((p) => (
-                <button
-                  type="button"
-                  key={p}
-                  className={`chip ${formData.plan === p ? 'is-active' : ''}`}
-                  aria-pressed={formData.plan === p}
-                  onClick={() => pickChip('plan', p)}
-                >
-                  {p}
-                </button>
-              ))}
-            </div>
+          <div className="enquiry-field">
+            <label htmlFor="enquiry-contact"><b>03</b> BUSINESS EMAIL OR WHATSAPP NUMBER</label>
+            <input
+              id="enquiry-contact"
+              type="text"
+              name="contact"
+              placeholder="you@company.com or +91 98765 43210"
+              autoComplete="email"
+              value={formData.contact}
+              onChange={handleChange}
+              required
+            />
           </div>
 
           <div className="enquiry-field">
-            <label htmlFor="enquiry-message"><b>07</b> PROJECT SUMMARY & GOALS</label>
+            <label htmlFor="enquiry-category"><b>04</b> SOLUTION CATEGORY</label>
+            <select
+              id="enquiry-category"
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              required
+            >
+              <option value="" disabled>Select a solution category</option>
+              {SOLUTION_CATEGORIES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="enquiry-field">
+            <label htmlFor="enquiry-message"><b>05</b> PROJECT SCOPE & BUSINESS GOAL</label>
             <textarea
               id="enquiry-message"
               name="message"
-              placeholder="Briefly describe what you're building, target launch dates, or key features needed..."
+              placeholder="Describe your current setup, the problem you want solved, and the outcome you need..."
               maxLength={600}
               value={formData.message}
               onChange={handleChange}
@@ -1422,7 +1494,7 @@ const handleSubmit = async (e) => {
               disabled={isSubmitting}
               style={isSubmitting ? { opacity: 0.6, cursor: 'not-allowed' } : undefined}
             >
-              {isSubmitting ? 'TRANSMITTING BRIEF...' : 'SEND PROJECT BRIEF'} <span>↗</span>
+              {isSubmitting ? 'TRANSMITTING BRIEF...' : 'REQUEST TECHNICAL AUDIT'} <span>↗</span>
             </button>
             <p className="enquiry-note">GUARANTEED RESPONSE WITHIN 24 HOURS</p>
           </div>
@@ -1441,93 +1513,95 @@ const handleSubmit = async (e) => {
 }
 
 /* =================================
-   PRICING PAGE (Truth & Tier Name Fixed)
+   PRICING PAGE
 ================================= */
 
 const TIERS = [
   {
-    key: 'liftoff',
-    tier: 'Tier 1',
-    name: 'LIFTOFF',
-    title: 'Essential Starter',
+    key: 'foundation',
+    tier: 'Tier 01',
+    name: 'FOUNDATION',
+    title: 'B2B Web & Lead Engine',
     days: '3–5',
     speed: 92,
     bestFor:
-      'Founders and micro-businesses seeking a fast, professional first digital footprint.',
+      'Manufacturers, exporters, and service firms needing a high-speed B2B web presence or product catalog with direct lead capture.',
     features: [
-      'High-conversion one-page site (4–5 key sections)',
-      'Sub-second load times optimized for mobile browsers',
-      'Direct WhatsApp, click-to-call, and email buttons',
-      'Essential Google SEO setup and interactive Map integration',
+      'Custom React + Vite platform or mobile-first export catalog',
+      'Direct WhatsApp & validated Web3Forms lead routing',
+      'Technical SEO architecture (sitemap.xml, robots.txt, llms.txt)',
+      '99+ PageSpeed performance optimization & SSL setup',
+      'Deployed directly on your own Cloudflare Pages / Netlify account',
     ],
-    built: 'HTML5, Modern CSS, Lightweight JavaScript',
+    built: 'React, Vite, Tailwind CSS, Cloudflare Pages',
   },
   {
-    key: 'orbit',
-    tier: 'Tier 2',
-    name: 'ORBIT',
-    title: 'Dynamic Interactive',
-    days: '5–8',
-    speed: 72,
+    key: 'systems',
+    tier: 'Tier 02',
+    name: 'SYSTEMS',
+    title: 'Custom Portal & Backend API',
+    days: '6–10',
+    speed: 74,
     bestFor:
-      'Established businesses, hospitality venues, and agencies needing refined brand authority.',
+      'Institutes, agencies, and growing operations replacing manual spreadsheets with custom dashboards and structured databases.',
     features: [
-      'Interactive sliding galleries and category filters',
-      'Fullscreen lightbox media inspection',
-      'Client testimonials and interactive review carousels',
-      'Client-side form field validation with smooth micro-interactions',
-      'Custom theme styling matching your visual identity',
+      'Multi-page React web application with role-based views',
+      'Custom Python + FastAPI REST backend & authentication',
+      'Structured database setup (MongoDB Atlas or SQLite)',
+      'Automated email alerts and inquiry logging',
+      '100% client-owned cloud database & repository handover',
     ],
-    built: 'React.js, Vite, Modern CSS',
+    built: 'React, Vite, Python, FastAPI, MongoDB Atlas / SQLite',
     featured: true,
   },
   {
-    key: 'deepspace',
-    tier: 'Tier 3',
-    name: 'DEEP SPACE',
-    title: 'Advanced Features', // Standardized to match proposal PDF
-    days: '8–12',
-    speed: 52,
+    key: 'automation',
+    tier: 'Tier 03',
+    name: 'AUTOMATION',
+    title: 'AI Workflows & Full Stack',
+    days: '8–14',
+    speed: 56,
     bestFor:
-      'High-volume enterprises and businesses requiring larger multi-page architecture and custom tools.',
+      'High-enquiries businesses needing automated lead qualification, structured AI assistants, and custom workflow pipelines.',
     features: [
-      'Larger multi-page website architecture',
-      'Custom interactive calculators and specialized tools',
-      'Enquiry and request forms with instant email alerts',
-      'Full client ownership guidance for domain and hosting setup',
+      'Everything in SYSTEMS plus custom AI workflow integration',
+      'Structured FAQ & lead-qualification assistant with strict fallbacks',
+      'Automated spam filtering or document/resume scoring modules',
+      'Client-owned LLM/API key configuration with usage caps',
+      '30 days of post-launch monitoring & optional AMC transition',
     ],
-    built: 'React.js, Vite, Modern Component Architecture',
+    built: 'React, Python, FastAPI, Structured LLM / ML Pipelines',
   },
 ]
 
 const COMPARE_ROWS = [
-  ['Pricing', 'Fixed project quotation', 'Fixed project quotation', 'Fixed project quotation'],
-  ['Delivery Timeline', '3 to 5 business days', '5 to 8 business days', '8 to 12 business days'],
-  ['Best For', 'New launches & single services', 'Established businesses & studios', 'Multi-page architecture & tools'],
-  ['Technology Stack', 'HTML5, Modern CSS, Light JS', 'React.js + Vite', 'React.js + Vite (Advanced)'],
-  ['Site Architecture', 'Focused single page (4-5 sections)', 'Multi-section interactive experience', 'Larger multi-page website'],
-  ['Media Presentation', 'Responsive image grid', 'Interactive carousel & lightbox', 'Filterable galleries with modal detail'],
-  ['Lead Capture', 'Direct WhatsApp & tap-to-call', 'Validated instant contact form', 'Forms with instant email alerts'],
+  ['Engagement Model', 'Fixed-scope milestone (50/50)', 'Fixed-scope milestone (50/50)', 'Fixed-scope milestone (50/50)'],
+  ['Delivery Timeline', '3 to 5 business days', '6 to 10 business days', '8 to 14 business days'],
+  ['Aligned Pillars', 'Pillar 01 (Web & SEO)', 'Pillars 01 + 02 (Web + Backend)', 'Pillars 01 + 02 + 03 (Full Stack + AI)'],
+  ['Core Tech Stack', 'React, Vite, Tailwind CSS', 'React + Python / FastAPI + DB', 'React + FastAPI + AI / ML'],
+  ['Lead & Data Handling', 'WhatsApp & email lead routing', 'Database storage + admin dashboard', 'Automated AI triage + API workflows'],
+  ['Infrastructure Ownership', '100% Client-Owned Accounts', '100% Client-Owned Accounts', '100% Client-Owned Accounts'],
+  ['Post-Launch Support', 'Optional Monthly AMC', 'Optional Monthly AMC', '30-Day Launch Support + Optional AMC'],
 ]
 
 const INCLUDED = [
-  ['Hero & Brand Positioning', 'High-impact above-the-fold statement with clear primary calls to action.'],
-  ['Portfolio & Showcase', 'Visual grids or sliders engineered to highlight facilities, dishes, or project work.'],
-  ['Service Breakdowns', 'Transparent rate cards, service packages, and value propositions easy to scan.'],
-  ['Trust Proofpoints', 'Customer testimonials, accreditation badges, and client satisfaction signals.'],
-  ['Direct Inbound Channels', 'One-tap communication hooks (WhatsApp, phone, validated lead forms).'],
-  ['Rigorous Standards', 'Tested across multiple viewports for zero layout shifts and high Lighthouse metrics.'],
+  ['100% Client-Owned Setup', 'Domains, hosting, databases, and API keys are registered under your company name from day one.'],
+  ['Full Source Code Handover', 'Clean, modular GitHub repository transferred directly to you with zero vendor lock-in.'],
+  ['Sub-Second Performance', 'Static asset optimization and lean DOM architecture built for fast load times and strong Core Web Vitals.'],
+  ['Technical SEO Ready', 'Semantic HTML, meta tags, sitemap.xml, robots.txt, and llms.txt configured before launch.'],
+  ['Live Staging Previews', 'Review and test every milestone on a live preview URL before final balance sign-off.'],
+  ['Optional AMC Continuity', 'Seamless transition into a predictable Annual Maintenance Contract for updates and uptime monitoring.'],
 ]
 
 const NOT_INCLUDED = [
-  ['Domain & Cloud Hosting', 'Purchased directly by you to ensure complete client ownership and autonomy.'],
-  ['Third-Party API Fees', 'Paid directly to respective providers (e.g., custom SMS gateways or external tooling).'],
+  ['Domain & Cloud Hosting Bills', 'Paid directly by your company to registrars or cloud providers at actual cost—zero agency markups.'],
+  ['External LLM / API Usage', 'Connected to your own API keys so you retain full billing control and quota visibility.'],
 ]
 
 function Pricing() {
   usePageMeta(
-    'Transparent Pricing Packages — PROTOTYPE',
-    'Clear, fixed website packages for businesses, studios, and founders. Lightning-fast turnaround and genuine pricing.'
+    'Engagement Tiers & Pricing — PROTOTYPE',
+    'Fixed-scope engineering tiers for B2B web platforms, custom FastAPI backends, and AI workflow automation on client-owned infrastructure.'
   )
 
   return (
@@ -1536,40 +1610,40 @@ function Pricing() {
 
       <section className="service-hero">
         <p className="service-eyebrow" data-reveal>
-          PACKAGES & DELIVERABLES — 2027
+          ENGAGEMENT TIERS — 2026
         </p>
 
         <h1 data-reveal="1">
           PREDICTABLE
           <br />
-          <span>PACKAGES.</span>
+          <span>ENGINEERING TIERS.</span>
         </h1>
 
         <p className="service-page-description" data-reveal="2">
-          Three clearly defined website tiers designed around specific stages of business growth. Fixed scopes, transparent timelines, and zero surprise fees.
+          Three fixed-scope engagement models mapped directly to our core engineering pillars. Deployed on infrastructure your business owns, with zero agency bloat or vendor lock-in.
         </p>
 
         <div className="pricing-stats" data-reveal="3">
-          <div><strong>3</strong><span>STRUCTURED TIERS</span></div>
-          <div><strong>100%</strong><span>FIXED QUOTES</span></div>
-          <div><strong>3 – 12</strong><span>DAYS TO LAUNCH</span></div>
+          <div><strong>3</strong><span>ENGAGEMENT TIERS</span></div>
+          <div><strong>100%</strong><span>CLIENT-OWNED INFRA</span></div>
+          <div><strong>3 – 14</strong><span>DAYS TO DEPLOY</span></div>
         </div>
 
         <Link to="/#contact" className="service-cta" data-reveal="3">
-          Get your genuine quote <span>↗</span>
+          Book a Free Technical Audit <span>↗</span>
         </Link>
       </section>
 
       <section className="pricing-section" id="packages">
         <div className="work-heading" data-reveal>
-          <p className="section-label">01 / CHOOSE YOUR TIER</p>
+          <p className="section-label">01 / ENGAGEMENT TIERS</p>
           <h2>
             CHOOSE YOUR
             <br />
-            <span>STARTING POINT.</span>
+            <span>SYSTEM SCOPE.</span>
           </h2>
           <p className="work-intro">
-            Select the tier that fits your operational needs today. Every package is written cleanly so you can easily extend functionality tomorrow.
+            Start with a focused B2B platform or deploy a full backend and automation pipeline. Every codebase is modular so you can expand capabilities anytime.
           </p>
         </div>
 
@@ -1582,7 +1656,7 @@ function Pricing() {
               className={`tier-card ${t.featured ? 'is-featured' : ''}`}
               data-reveal={i}
             >
-              {t.featured && <span className="tier-badge">RECOMMENDED</span>}
+              {t.featured && <span className="tier-badge">MOST SELECTED</span>}
 
               <p className="tier-label">{t.tier}</p>
               <h3 className="tier-name">{t.name}</h3>
@@ -1590,7 +1664,7 @@ function Pricing() {
 
               <div className="tier-launch">
                 <div className="launch-top">
-                  <span>ESTIMATED DELIVERY</span>
+                  <span>ESTIMATED DEPLOYMENT</span>
                   <strong>{t.days} BUSINESS DAYS</strong>
                 </div>
                 <div className="launch-track">
@@ -1605,7 +1679,7 @@ function Pricing() {
                 </div>
               </dl>
 
-              <p className="tier-label">INCLUDED CAPABILITIES</p>
+              <p className="tier-label">DELIVERABLES</p>
               <ul className="tier-features">
                 {t.features.map((f) => (
                   <li key={f}>{f}</li>
@@ -1617,7 +1691,7 @@ function Pricing() {
               </p>
 
               <Link to="/#contact" className="tier-cta">
-                Select {t.name} <span>↗</span>
+                Scope {t.name} <span>↗</span>
               </Link>
             </article>
           ))}
@@ -1626,11 +1700,11 @@ function Pricing() {
 
       <section className="pricing-section" id="compare">
         <div className="work-heading" data-reveal>
-          <p className="section-label">02 / COMPARISON</p>
+          <p className="section-label">02 / SPECIFICATION MATRIX</p>
           <h2>
-            SPECIFICATION
+            ARCHITECTURE
             <br />
-            <span>BREAKDOWN.</span>
+            <span>COMPARISON.</span>
           </h2>
         </div>
 
@@ -1639,9 +1713,9 @@ function Pricing() {
             <thead>
               <tr>
                 <th />
-                <th>LIFTOFF<small>Starter Tier</small></th>
-                <th>ORBIT<small>Interactive Tier</small></th>
-                <th>DEEP SPACE<small>Advanced Tier</small></th>
+                <th>FOUNDATION<small>B2B Web &amp; Lead Engine</small></th>
+                <th>SYSTEMS<small>Portal &amp; Backend API</small></th>
+                <th>AUTOMATION<small>AI Workflows &amp; Full Stack</small></th>
               </tr>
             </thead>
             <tbody>
@@ -1659,7 +1733,7 @@ function Pricing() {
 
         <div className="pricing-two-col">
           <div data-reveal>
-            <p className="section-label">INCLUDED AS STANDARD</p>
+            <p className="section-label">STANDARD ACROSS ALL TIERS</p>
             <div className="details-list pricing-list">
               {INCLUDED.map(([title, text]) => (
                 <div className="detail-item" key={title}>
@@ -1671,7 +1745,7 @@ function Pricing() {
           </div>
 
           <div data-reveal="1">
-            <p className="section-label">TRANSPARENT BOUNDARIES</p>
+            <p className="section-label">CLIENT-OWNED DIRECT COSTS</p>
             <div className="details-list pricing-list">
               {NOT_INCLUDED.map(([title, text]) => (
                 <div className="detail-item" key={title}>
@@ -1686,26 +1760,23 @@ function Pricing() {
 
       <section className="service-project-cta">
         <p className="service-eyebrow" data-reveal>
-          READY TO MOVE FORWARD?
+          NEED AN ONGOING RETAINER?
         </p>
 
         <h2 data-reveal="1">
-          LET'S SCOPE
+          ANNUAL MAINTENANCE
           <br />
-          <span>YOUR PROJECT.</span>
+          <span>&amp; AMC PLANS.</span>
         </h2>
 
         <p data-reveal="2">
-          Tell us about your venture and current goals. We will provide an exact, itemized scope breakdown.
+          Already have a live site or portal? Add Pillar 04 managed maintenance for continuous uptime monitoring, security patches, and monthly updates.
         </p>
 
         <div className="contact-actions" data-reveal="3">
-          <a href="mailto:prototype.tech.webdev@gmail.com" className="email-button">
-            prototype.tech.webdev@gmail.com <span>↗</span>
-          </a>
-          <a href="tel:+918957549660" className="phone-link">
-            +91 89575 49660
-          </a>
+          <Link to="/#contact" className="service-cta">
+            Request Technical Audit <span>↗</span>
+          </Link>
         </div>
       </section>
 
@@ -1720,7 +1791,7 @@ function Pricing() {
 
 function BusinessWebsites() {
   usePageMeta(
-    'Business Websites — PROTOTYPE',
+    'B2B Web Engineering — PROTOTYPE',
     'Modern, responsive business websites that establish market credibility and communicate your services clearly.'
   )
   return (
@@ -1742,7 +1813,7 @@ function BusinessWebsites() {
             ['Editorial Visual Design', 'Clean typography, dark or light luxury palettes, and clear information flow structured around your audience.'],
             ['Responsive Precision', 'Pixel-perfect layout behavior across mobile devices, high-DPI tablets, laptops, and ultra-wide screens.'],
             ['Lead Generation Flow', 'Strategically positioned call-to-actions, enquiry modules, and interactive quotation calculators.'],
-            ['Zero-Bloat Performance', 'Static build optimizations, modern asset compression, and clean DOM structures ensuring 95+ PageSpeed scores.'],
+            ['Zero-Bloat Performance', 'Static build optimizations, modern asset compression, and clean DOM structures engineered for sub-second load speeds.'],
           ]} />
         </div>
       </section>
@@ -1816,7 +1887,7 @@ function FrontendDevelopment() {
 }
 
 function NotFound() {
-  usePageMeta('Page Not Found — PROTOTYPE', "The requested page does not exist.")
+  usePageMeta('Page Not Found — PROTOTYPE', 'The requested page does not exist.')
   return (
     <main className="service-page">
       <ServiceNavbar />
@@ -1837,7 +1908,7 @@ function ProjectPage() {
 
   usePageMeta(
     project ? `${project.titleTop} ${project.titleBottom.replace('.', '')} — Case Study | PROTOTYPE` : 'Page Not Found — PROTOTYPE',
-    project ? project.pageSummary : "The requested project case study could not be found."
+    project ? project.pageSummary : 'The requested project case study could not be found.'
   )
 
   if (!project) return <NotFound />
@@ -1847,7 +1918,7 @@ function ProjectPage() {
     <main className="service-page project-page">
       <ServiceNavbar
         to={project.demo ? '/#templates' : '/#work'}
-        label={project.demo ? '← BACK TO TEMPLATES' : '← BACK TO SELECTED WORK'}
+        label={project.demo ? '← BACK TO DEMOS' : '← BACK TO CASE STUDIES'}
       />
       <section className="service-hero">
         <p className="service-eyebrow" data-reveal>
